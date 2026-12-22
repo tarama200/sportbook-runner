@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1 纸面下注（本地）</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f4efec);--mut:light-dark(#5d5753,#b3aaa5);--ac:#ff4a1c;--line:light-dark(#e4dfdc,#3a2f2a);--card:light-dark(#faf8f7,#1c1512)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+header{background:var(--ac);color:#fff;padding:18px 0}.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+h1{margin:0;font-size:24px}h2{font-size:17px;margin:22px 0 8px}h3{margin:0;font-size:16px}
+.stat{display:flex;gap:28px;flex-wrap:wrap;margin-top:8px}.stat b{font-size:20px;display:block}.stat span{opacity:.85;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px}
+.card b{font-size:20px}.mut{color:var(--mut);font-size:13px}
+table{border-collapse:collapse;width:100%;margin-top:8px;font-size:14px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}.tag{display:inline-block;padding:0 7px;border-radius:9px;font-size:12px;background:var(--ac);color:#fff;margin-left:6px}
+.tag.pre{background:var(--mut)}.msg{margin-top:8px;font-size:13px;color:var(--mut)}
+input{font:inherit;width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;padding:5px 14px;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.sxbox{border:2px solid var(--ac);border-radius:12px;padding:12px 14px;margin-top:14px}
+.ok{color:#1a8a3a}.bad{color:var(--ac);font-weight:600}
+details{margin-top:8px}summary{cursor:pointer;color:var(--mut);font-size:14px}
+</style>
+<script>window.__STATIC_SNAPSHOT__={"s1": {"running": false, "season": "", "summary": [{"rule": "A1", "leagues": "I2", "backtest": "WF +25.6% (307 bets, 3/3 seasons)", "bets": 0, "settled": 0, "wins": 0, "implied": 0, "fair": 0, "pnl": 0, "staked": 0, "suspended": false}, {"rule": "A2", "leagues": "F2+I2", "backtest": "WF +24.2% (84 bets, 3/3)", "bets": 0, "settled": 0, "wins": 0, "implied": 0, "fair": 0, "pnl": 0, "staked": 0, "suspended": false}, {"rule": "A3", "leagues": "N1", "backtest": "WF +15.2% (312 bets, 3/3)", "bets": 0, "settled": 0, "wins": 0, "implied": 0, "fair": 0, "pnl": 0, "staked": 0, "suspended": false}, {"rule": "B", "leagues": "D1", "backtest": "6/7 seasons positive, few bets (tracking)", "bets": 0, "settled": 0, "wins": 0, "implied": 0, "fair": 0, "pnl": 0, "staked": 0, "suspended": false}, {"rule": "B2", "leagues": "D2", "backtest": "主胜 +28.6% (62 matches, 6/7 seasons); WF 2/3, ML unstable", "bets": 0, "settled": 0, "wins": 0, "implied": 0, "fair": 0, "pnl": 0, "staked": 0, "suspended": false}, {"rule": "A2平负", "leagues": "F2+I2", "backtest": "平负 hit 80%, ROI +19%, 6/6 seasons", "bets": 0, "settled": 0, "wins": 0, "implied": 0, "fair": 0, "pnl": 0, "staked": 0, "suspended": false}, {"rule": "BE", "leagues": "B1", "backtest": "close: 63 bets / 6 seasons, ROI +48%, WF 3/3 seasons", "bets": 0, "settled": 0, "wins": 0, "implied": 0, "fair": 0, "pnl": 0, "staked": 0, "suspended": false}, {"rule": "AR", "leagues": "ARG", "backtest": "close: WF 3/3 seasons +19.8%; 2021-2026 171 bets, 5/6 seasons positive (research/br_s1.md)", "bets": 0, "settled": 0, "wins": 0, "implied": 0, "fair": 0, "pnl": 0, "staked": 0, "suspended": false}, {"rule": "合计", "leagues": "", "backtest": "S1（A1/A2/A3/B，每场一注）", "bets": 0, "settled": 0, "wins": 0, "implied": 0, "fair": 0, "pnl": 0, "staked": 0, "suspended": false}], "bets": [], "watch": [], "credits_today": 0, "chains": {}, "state_mtime": null}, "sx": {"status": {}, "control": {}, "used_today": 0.0, "orders": [], "skipped": [], "dry": [], "totals": {"orders": 0, "filled": 0, "staked": 0, "settled": 0, "pnl": 0, "open": 0}, "candidates": []}, "generated_utc": "2026-12-22T19:30:46Z"};</script>
+</head>
+<body>
+<header><div class="wrap"><h1>S1 纸面下注（本地）</h1>
+<div class="stat"><div><span>Pinnacle 平局策略：A1 意乙平局概率基本不变 · A2 法乙/意乙主胜概率降 ≥8 · A3 荷甲预期进球基本不变 · B 德甲大小球盘口升 ≥0.5（半注）· B2 德乙主胜概率降 ≥8 → 押主胜（半注）；另一条线「A2平负」：A2 同样条件，押平+客（按赔率分注）</span></div></div></div></header>
+<main class="wrap">
+<div class="msg" id="s1msg">读取中…</div>
+<section class="sxbox">
+<h2 style="margin-top:0">SX Bet 下单管理</h2>
+<div id="sxstat" class="mut">读取中…</div>
+<div class="grid" id="sxcards" style="margin-top:10px"></div>
+<div class="bar">
+  <button id="sxpause">暂停下单</button>
+  <label>每注 <input id="sxstake" type="number" min="1" step="1"></label>
+  <label>每天上限 <input id="sxcap" type="number" min="0" step="10"></label>
+  <button class="ghost" id="sxsave">保存</button>
+  <span class="mut" id="sxsaved"></span>
+</div>
+<p class="mut">暂停和金额改动马上生效，不用重启。SX 下的是 FOK 吃单：要么当场全部成交，要么全部取消，不会挂在盘口上，所以没有“撤单”这一步。</p>
+<h3 style="margin-top:14px">SX 订单</h3><div id="sxorders"></div>
+<details><summary>没下的注（原因）</summary><div id="sxskipped"></div></details>
+<details><summary>接下来的比赛：哪些能下（真开盘 + SX 有这个联赛）</summary><div id="sxcand"></div></details>
+</section>
+<h2>按规则（本赛季）</h2>
+<div class="grid" id="s1sum"></div>
+<h2>每一注</h2><div id="s1bets"></div>
+<h2>正在盯的比赛（开赛前 12 小时起：每 30 分钟读一次，Pinnacle 有变动时每 10 分钟，最后 1 小时每 5 分钟；T-5 记收盘价）</h2><div class="bar" style="margin-top:0"><button class="ghost" id="oldbtn">显示已开赛的比赛</button><span class="mut" id="oldcnt"></span></div><div id="s1watch"></div>
+<p class="msg">页面只读本地文件（s1 文件夹），刷新不花 credits。比分每小时检查一次，自动结算。</p>
+</main>
+<script>
+const STATIC=window.__STATIC_SNAPSHOT__||null;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ding(){try{const c=new AudioContext(),o=c.createOscillator();o.frequency.value=880;o.connect(c.destination);o.start();o.stop(c.currentTime+0.35);}catch(e){}}
+let s1seen=null;
+let showOld=localStorage.getItem('s1showOld')==='1';
+const pct=v=>v==null||v===''?'–':(v*100).toFixed(0)+'%';
+const pts=v=>v==null?'–':(v>0?'+':'')+v.toFixed(1);
+async function s1tick(){
+  let d;
+  if(STATIC){d=STATIC.s1;}
+  else{try{d=await (await fetch('/api/s1')).json();}catch(e){$('s1msg').textContent='连不上本地程序';return;}}
+  const age=d.state_mtime?Math.round(Date.now()/1000-d.state_mtime):null;
+  if(STATIC){
+    const gen=STATIC.generated_utc?new Date(STATIC.generated_utc).toLocaleString():'–';
+    document.title='S1 纸面下注（云端看板）';
+    const h1=document.querySelector('header h1');if(h1)h1.textContent='S1 纸面下注（云端看板）';
+    const sxbox=document.querySelector('.sxbox');if(sxbox)sxbox.style.display='none';
+    $('s1msg').innerHTML=`<b>云端自动运行中（只读看板）</b> · 最后更新 ${esc(gen)} · 赛季 ${esc(d.season||'–')} · 今天用了 ${d.credits_today} credits · 下一注本金：${Object.keys(d.chains||{}).length?Object.entries(d.chains).map(([k,v])=>esc(k)+' '+v.base).join('，'):'每条规则都是 100'}`;
+  }else{
+    $('s1msg').innerHTML=d.running?`监控程序${age!=null&&age<180?'<b>运行中</b>':'<b style="color:var(--ac)">可能已停止</b>（'+Math.round(age/60)+' 分钟没更新，双击 windows\\s1.bat）'} · 赛季 ${esc(d.season||'–')} · 今天用了 ${d.credits_today} credits · 滚单（每条规则分开复利）：赢了留一半利润、另一半加到下一注，最高 300，输了回到 100（B/B2 半注）· 下一注本金：${Object.keys(d.chains||{}).length?Object.entries(d.chains).map(([k,v])=>esc(k)+' '+v.base).join('，'):'每条规则都是 100'}`
+      :'S1 监控还没启动：双击 windows\\s1.bat';
+  }
+  $('s1sum').innerHTML=d.summary.map(s=>`<div class="card"><div class="mut">${esc(s.rule)} ${esc(s.leagues)}</div>
+    <b>${s.staked?((s.pnl/s.staked*100>0?'+':'')+(s.pnl/s.staked*100).toFixed(1)+'%'):'–'}</b> <span class="mut">ROI，利润 ${s.pnl>0?'+':''}${s.pnl.toFixed(0)}</span>
+    <div class="mut">${s.bets} 注，已结算 ${s.settled}，命中 ${s.settled?(s.wins/s.settled*100).toFixed(0)+'%':'–'}（隐含 ${pct(s.implied)} / 去水 ${pct(s.fair)}）</div>
+    <div class="mut">${s.suspended?'<b style="color:var(--ac)">已暂停</b>':(s.rule==='合计'?'':(s.settled>=50?'继续':`观察中 ${s.settled}/50`))} ${esc(s.backtest)}</div></div>`).join('');
+  const ids=new Set(d.bets.map(b=>b.event_id+b.rules));
+  if(s1seen&&[...ids].some(i=>!s1seen.has(i))){ding();document.title='★ 新纸面注';}
+  s1seen=ids;
+  $('s1bets').innerHTML=d.bets.length?`<table><tr><th>开赛</th><th>联赛</th><th>比赛</th><th>规则</th><th class="n">触发（赛前分钟）</th><th>投注</th><th class="n">触发赔率</th><th class="n">T-5 赔率</th><th class="n">注额</th><th class="n">主胜概率变动</th><th class="n">平局概率变动</th><th>比分</th><th>结果</th><th class="n">盈亏</th></tr>`+
+    d.bets.map(b=>`<tr><td>${new Date(b.kickoff_utc).toLocaleString()}</td><td>${esc(b.league)}</td><td>${esc(b.home)} vs ${esc(b.away)}${b.open_late==='1'?' <span class="tag pre">迟到开盘</span>':''}</td><td>${esc(b.rules)}</td><td class="n">${esc(b.trigger_min)}</td><td>${({draw:'平局',x2:'平负',home:'主胜',away:'客胜'})[b.bet]||esc(b.bet)}${b.split?'<div class="mut">'+esc(b.split)+'</div>':''}${b.status!=='paper'?' <span class="tag pre">'+esc(b.status)+'</span>':''}</td><td class="n">${esc(b.price)}</td><td class="n">${esc(b.close_price)}${b.valid_at_close==='0'?' <span class="tag pre">T-5 已不满足</span>':''}</td><td class="n">${esc(b.stake)}</td><td class="n">${b.mh!==''?pts(+b.mh):'–'}</td><td class="n">${b.md!==''?pts(+b.md):'–'}</td><td>${esc(b.score)}</td><td>${{win:'中',loss:'没中'}[b.result]||'待结算'}</td><td class="n">${esc(b.pnl)}</td></tr>`).join('')+'</table>'
+    :'<div class="mut">还没有纸面注。开赛前 12 小时内规则一触发就会出现在这里。</div>';
+  const nowMs=Date.now(), old=d.watch.filter(w=>new Date(w.kickoff).getTime()<=nowMs);
+  $('oldcnt').textContent=old.length?`已开赛 / 过期 ${old.length} 场${showOld?'（正在显示）':'（已隐藏，只是不显示，记录都还在）'}`:'';
+  $('oldbtn').textContent=showOld?'隐藏已开赛的比赛':'显示已开赛的比赛';$('oldbtn').style.display=old.length?'':'none';
+  d.watch=showOld?d.watch:d.watch.filter(w=>new Date(w.kickoff).getTime()>nowMs);
+  $('s1watch').innerHTML=d.watch.length?`<table><tr><th>开赛</th><th>联赛</th><th>比赛</th><th class="n">开盘 主/平/客</th><th class="n">现在 主/平/客</th><th class="n">主胜/平局概率变动</th><th class="n">大小球 开盘→现在</th><th>开盘时间</th><th>已触发</th></tr>`+
+    d.watch.map(w=>`<tr><td>${new Date(w.kickoff).toLocaleString()}</td><td>${esc(w.league)}</td><td>${esc(w.home)} vs ${esc(w.away)}</td><td class="n">${w.open[0]?w.open.join(' / '):'等 Pinnacle 开盘'}</td><td class="n">${w.cur[0]?w.cur.join(' / '):'–'}</td><td class="n">${pts(w.mh)} / ${pts(w.md)}</td><td class="n">${w.ou_open??'–'} → ${w.ou_cur??'–'}</td><td>${w.open_ts?new Date(w.open_ts).toLocaleString():''}${w.open_late?' <span class="tag pre">迟到</span>':''}</td><td>${w.trigger?'<span class="tag">'+esc(w.trigger)+'</span>':''}</td></tr>`).join('')+'</table>'
+    :'<div class="mut">没有正在盯的比赛</div>';
+}
+const ST={SUBMITTED:'已发送',ERROR:'出错',SKIPPED:'没下'};
+const FS={FULLY_FILLED:'全部成交',CANCELLED:'没成交（已取消）',PARTIALLY_FILLED:'部分成交'};
+const BET={draw:'平局',x2:'平负',home:'主胜',away:'客胜'};
+const sgn=v=>v===''||v==null?'–':((+v>0?'+':'')+(+v).toFixed(2));
+let sxctl={};
+async function sxtick(){
+  let d;try{d=await (await fetch('/api/sx')).json();}catch(e){$('sxstat').textContent='连不上本地程序';return;}
+  const s=d.status||{},a=d.account||{},c=d.control||{};sxctl=c;
+  const mode=s.mode==='live'?'<b class="ok">实盘下单中</b>':s.mode==='dry-run'?'<b>只记录（dry-run，不下单）</b>——要真下单请用 windows\\s1_sx_live.bat 启动':s.mode==='off'?'SX 已关闭':'还没有状态（用新版程序重启 S1 后出现）';
+  $('sxstat').innerHTML=`模式：${mode}${c.paused?' · <b class="bad">已暂停</b>':''}${s.network==='testnet'?' · 测试网':''}${s.wallet?' · 钱包 '+esc(s.wallet.slice(0,8))+'…':''}${(s.problems||[]).length?' · <b class="bad">'+esc(s.problems.join('；'))+'</b>':''}`;
+  const stake=c.stake??s.stake, cap=c.max_daily_stake??s.max_daily_stake;
+  if(document.activeElement!==$('sxstake'))$('sxstake').value=stake??'';
+  if(document.activeElement!==$('sxcap'))$('sxcap').value=cap??'';
+  $('sxpause').textContent=c.paused?'恢复下单':'暂停下单';
+  const t=d.totals||{};
+  $('sxcards').innerHTML=[
+    ['余额（可用）',a.error?'<span class="mut">'+esc(a.error)+'</span>':(a.usdc!=null?a.usdc.toFixed(2)+' USDC':'–'),a.escrow?'锁在未结算注里 '+a.escrow.toFixed(2):(a.deployed===false?'代理钱包还没部署':'')],
+    ['今天已下',`${d.used_today} / ${cap??'–'}`,'每注 '+(stake??'–')+'，单注最高 '+(s.max_stake??'–')],
+    ['订单',`${t.filled||0} 注成交`,`共发送 ${t.orders||0}，未结算 ${t.open||0}`],
+    ['已结算盈亏',t.settled?sgn(t.pnl)+' USDC':'–',t.settled?`${t.settled} 注，投入 ${t.staked}`:'还没有结算的注'],
+  ].map(([h,b,m])=>`<div class="card"><div class="mut">${h}</div><b>${b}</b><div class="mut">${m}</div></div>`).join('');
+  $('sxorders').innerHTML=d.orders.length?`<table><tr><th>下单时间</th><th>比赛</th><th>规则</th><th>投注</th><th class="n">Pinnacle</th><th class="n">成交赔率</th><th class="n">比 Pinnacle</th><th class="n">金额</th><th>状态</th><th>结果</th><th class="n">盈亏</th></tr>`+
+    d.orders.map(o=>`<tr><td>${new Date(o.time_utc).toLocaleString()}</td><td>${esc(o.home)} vs ${esc(o.away)}<div class="mut">${esc(o.league)} · ${new Date(o.kickoff_utc).toLocaleString()}</div></td><td>${esc(o.rules)}</td><td>${BET[o.bet]||esc(o.bet)}<div class="mut">${esc(o.sx_side)}</div></td><td class="n">${esc(o.pin_price)}</td><td class="n">${esc(o.fill_decimal||'–')}</td><td class="n">${o.fill_decimal&&o.pin_price?sgn(((1+(o.fill_decimal-1)*0.99)/o.pin_price-1)*100)+'%':'–'}</td><td class="n">${esc(o.filled_usdc||o.stake)}</td><td>${ST[o.status]||esc(o.status)} ${FS[o.fill_state]||esc(o.fill_state)}${o.status==='ERROR'?'<div class="mut">'+esc(o.reason)+'</div>':''}</td><td>${o.result?({win:'中',loss:'没中'}[o.result]||esc(o.result))+' '+esc(o.score):'待结算'}</td><td class="n">${sgn(o.pnl)}</td></tr>`).join('')+'</table>'
+    :'<div class="mut">还没有 SX 订单。S1 触发纸面注时，实盘模式会自动在 SX 下一注。</div>';
+  $('sxskipped').innerHTML=d.skipped.length?'<table><tr><th>时间</th><th>比赛</th><th>投注</th><th class="n">SX 比 Pinnacle</th><th>原因</th></tr>'+d.skipped.map(o=>`<tr><td>${new Date(o.time_utc).toLocaleString()}</td><td>${esc(o.home)} vs ${esc(o.away)}</td><td>${BET[o.bet]||esc(o.bet)}</td><td class="n">${o.vs_pinnacle_pct!==''?sgn(o.vs_pinnacle_pct)+'%':'–'}</td><td>${esc(o.reason)}</td></tr>`).join('')+'</table>':'<div class="mut">没有</div>';
+  const cs=d.candidates||[];
+  $('sxcand').innerHTML=cs.length?'<table><tr><th>开赛</th><th>联赛</th><th>比赛</th><th>能下吗</th><th>已触发</th></tr>'+cs.map(x=>`<tr><td>${new Date(x.kickoff).toLocaleString()}</td><td>${esc(x.league)}</td><td>${esc(x.home)} vs ${esc(x.away)}</td><td>${!x.on_sx?'<span class="mut">SX 没有这个联赛</span>':x.open_late?'<span class="ok">能（迟到开盘，用第一次读价当开盘）</span>':'<span class="ok">能（真开盘）</span>'}</td><td>${x.trigger?'<span class="tag">'+esc(x.trigger)+'</span>':''}</td></tr>`).join('')+'</table>':'<div class="mut">没有</div>';
+}
+async function sxpost(body){
+  const r=await fetch('/api/sx/control',{method:'POST',headers:{'Content-Type':'application/json','X-S1-Control':'1'},body:JSON.stringify(body)});
+  const j=await r.json();$('sxsaved').textContent=j.ok?'已保存':('没保存：'+(j.error||r.status));sxtick();
+}
+$('sxpause').addEventListener('click',()=>sxpost({paused:!sxctl.paused}));
+$('sxsave').addEventListener('click',()=>sxpost({stake:$('sxstake').value,max_daily_stake:$('sxcap').value}));
+$('oldbtn').addEventListener('click',()=>{showOld=!showOld;localStorage.setItem('s1showOld',showOld?'1':'0');s1tick();});
+s1tick();
+if(!STATIC){setInterval(s1tick,15000);sxtick();setInterval(sxtick,15000);}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)document.title=STATIC?'S1 纸面下注（云端看板）':'S1 纸面下注（本地）';});
+</script>
+</body>
+</html>
