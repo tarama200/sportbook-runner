@@ -51,6 +51,7 @@ jobs:
           python-version: '3.12'
 
       - name: Run 5.5h paper monitoring session (quiet public logs)
+        id: s1run
         if: steps.guard.outputs.active_others == '0'
         working-directory: core
         env:
@@ -58,8 +59,19 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: |
           mkdir -p s1
-          python -m arb.cli s1 --minutes 330 --port 0 > s1/last_actions.log 2>&1 || true
-          echo "Session finished cleanly at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          START_TS=$(date +%s)
+          set +e
+          python -m arb.cli s1 --minutes 330 --port 0 > s1/last_actions.log 2>&1
+          EXIT_CODE=$?
+          set -e
+          ELAPSED=$(( $(date +%s) - START_TS ))
+          echo "elapsed=$ELAPSED" >> "$GITHUB_OUTPUT"
+          echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+          echo "Session finished in ${ELAPSED}s (exit=${EXIT_CODE})"
+          if [ "$EXIT_CODE" -ne 0 ] || [ "$ELAPSED" -lt 300 ]; then
+            echo "ERROR: S1 exited too early! Check s1/last_actions.log in your private repo."
+            exit 1
+          fi
 
       - name: Export static dashboard and sync state to private/public repos
         if: always() && steps.guard.outputs.active_others == '0' && hashFiles('core/arb/cli.py') != ''
@@ -85,7 +97,7 @@ jobs:
           fi
 
       - name: Trigger next 5.5h relay immediately
-        if: (success() || failure()) && steps.guard.outputs.active_others == '0'
+        if: success() && steps.guard.outputs.active_others == '0' && steps.s1run.outputs.elapsed >= 300
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
