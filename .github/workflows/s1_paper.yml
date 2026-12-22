@@ -53,7 +53,6 @@ jobs:
       - name: Run 5.5h paper monitoring session (quiet public logs)
         id: s1run
         if: steps.guard.outputs.active_others == '0'
-        working-directory: core
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           PYTHONUNBUFFERED: "1"
@@ -81,7 +80,6 @@ jobs:
           fi
 
       - name: Export static dashboard and sync state to private/public repos
-        if: always() && steps.guard.outputs.active_others == '0' && hashFiles('core/arb/cli.py') != ''
         if: always() && steps.guard.outputs.active_others == '0' && steps.s1run.outputs.app_dir != ''
         run: |
           APP_DIR="${{ steps.s1run.outputs.app_dir }}"
@@ -92,11 +90,8 @@ jobs:
           )
 
           cd core
-          python -m arb.cli dashboard --export ../public/docs/index.html || true
-
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f s1/ || true
           if [ "$APP_DIR" = "core" ]; then
             git add -f s1/ || true
           else
@@ -117,7 +112,7 @@ jobs:
           fi
 
       - name: Trigger next 5.5h relay immediately
-        if: success() && steps.guard.outputs.active_others == '0' && steps.s1run.outputs.elapsed >= 300
+        if: success() && steps.guard.outputs.active_others == '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
