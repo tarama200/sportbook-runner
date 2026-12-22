@@ -67,7 +67,7 @@ jobs:
           mkdir -p s1
           START_TS=$(date +%s)
           set +e
-          python -m arb.cli s1 --minutes 330 --port 0 > s1/last_actions.log 2>&1
+          python -m arb.cli s1 --minutes 330 --port 0 --kelly > s1/last_actions.log 2>&1
           EXIT_CODE=$?
           set -e
           ELAPSED=$(( $(date +%s) - START_TS ))
