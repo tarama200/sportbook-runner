@@ -1,0 +1,92 @@
+name: S1 Paper Runner (5.5h Relay + Auto-Restart)
+
+on:
+  schedule:
+    # Watchdog: runs every hour on the hour. If a session is already running it exits in ~5s;
+    # if GitHub maintenance or an unexpected error stopped the previous run, it auto-restarts here.
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  run-s1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Watchdog check (exit if another run is already active)
+        id: guard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ACTIVE=$(gh api "repos/${{ github.repository }}/actions/workflows/s1_paper.yml/runs?status=in_progress&per_page=20" \
+            --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length")
+          echo "active_others=$ACTIVE" >> "$GITHUB_OUTPUT"
+          if [ "$ACTIVE" -gt 0 ]; then
+            echo "Another runner instance is already active. Exiting cleanly."
+          else
+            echo "No active runner found. Starting new 5.5h session."
+          fi
+
+      - name: Checkout public runner repo (for GitHub Pages dashboard)
+        if: steps.guard.outputs.active_others == '0'
+        uses: actions/checkout@v4
+        with:
+          path: public
+
+      - name: Checkout private core repo
+        if: steps.guard.outputs.active_others == '0'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.PRIVATE_REPO }}
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          path: core
+
+      - name: Set up Python 3.12
+        if: steps.guard.outputs.active_others == '0'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run 5.5h paper monitoring session (quiet public logs)
+        if: steps.guard.outputs.active_others == '0'
+        working-directory: core
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          mkdir -p s1
+          python -m arb.cli s1 --minutes 330 --port 0 > s1/last_actions.log 2>&1 || true
+          echo "Session finished cleanly at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+      - name: Export static dashboard and sync state to private/public repos
+        if: always() && steps.guard.outputs.active_others == '0' && hashFiles('core/arb/cli.py') != ''
+        run: |
+          cd core
+          python -m arb.cli dashboard --export ../public/docs/index.html || true
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f s1/ || true
+          if ! git diff --staged --quiet; then
+            git commit -m "S1 state sync $(date -u +%Y-%m-%d_%H:%M)"
+            git push
+          fi
+
+          cd ../public
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/index.html || true
+          if ! git diff --staged --quiet; then
+            git commit -m "Dashboard update $(date -u +%Y-%m-%d_%H:%M)"
+            git push
+          fi
+
+      - name: Trigger next 5.5h relay immediately
+        if: (success() || failure()) && steps.guard.outputs.active_others == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run s1_paper.yml --repo "${{ github.repository }}" || true
