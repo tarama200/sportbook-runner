@@ -58,6 +58,13 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           PYTHONUNBUFFERED: "1"
         run: |
+          if [ -f core/1_sportbook-private/arb/cli.py ]; then
+            APP_DIR="core/1_sportbook-private"
+          else
+            APP_DIR="core"
+          fi
+          echo "app_dir=$APP_DIR" >> "$GITHUB_OUTPUT"
+          cd "$APP_DIR"
           mkdir -p s1
           START_TS=$(date +%s)
           set +e
@@ -75,13 +82,26 @@ jobs:
 
       - name: Export static dashboard and sync state to private/public repos
         if: always() && steps.guard.outputs.active_others == '0' && hashFiles('core/arb/cli.py') != ''
+        if: always() && steps.guard.outputs.active_others == '0' && steps.s1run.outputs.app_dir != ''
         run: |
+          APP_DIR="${{ steps.s1run.outputs.app_dir }}"
+          PUB_DASH="$(pwd)/public/docs/index.html"
+          (
+            cd "$APP_DIR"
+            python -m arb.cli dashboard --export "$PUB_DASH" || true
+          )
+
           cd core
           python -m arb.cli dashboard --export ../public/docs/index.html || true
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f s1/ || true
+          if [ "$APP_DIR" = "core" ]; then
+            git add -f s1/ || true
+          else
+            git add -f "${APP_DIR#core/}/s1/" || true
+          fi
           if ! git diff --staged --quiet; then
             git commit -m "S1 state sync $(date -u +%Y-%m-%d_%H:%M)"
             git push
